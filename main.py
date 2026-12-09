@@ -13,7 +13,7 @@ data.info()
 
 #4 - Empty values
 print('\nEmpty values count by column:')
-print(data.isna().sum())
+print(data.isna().sum(), end='\n\n')
 
 #5 - Fill missing values in total_income with the median
 income_median = data['total_income'].median()
@@ -21,3 +21,7 @@ data['total_income'] = data['total_income'].fillna(value=income_median)
 
 #6 - Handle negative values in days_employed
 data['days_employed'] = data['days_employed'].abs()
+
+#7 - Median income by income type
+print('Total income medians by type of activity')
+print(data.groupby('income_type')['total_income'].median().round())
