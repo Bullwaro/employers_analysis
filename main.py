@@ -1,7 +1,12 @@
+#1 - Reading dataset
 import pandas as pd
 
 PATH = 'data/data.csv'
 
-df = pd.read_csv(PATH, sep=',')
+data = pd.read_csv(PATH, sep=',')
 
-print(df.head())
+#2 - First 20 records
+print(data.head(20))
+
+#3 - General dataset info
+data.info()
