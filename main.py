@@ -15,6 +15,9 @@ data.info()
 print('\nEmpty values count by column:')
 print(data.isna().sum())
 
-#5 - Fill missing values with medians in total_income
+#5 - Fill missing values in total_income with the median
 income_median = data['total_income'].median()
-data['total_income'].fillna(value=income_median, inplace=True)
+data['total_income'] = data['total_income'].fillna(value=income_median)
+
+#6 - Handle negative values in days_employed
+data['days_employed'] = data['days_employed'].abs()
