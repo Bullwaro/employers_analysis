@@ -10,3 +10,7 @@ print(data.head(20))
 
 #3 - General dataset info
 data.info()
+
+#4 - Empty values
+print('\nEmpty values count by column:')
+print(data.isna().sum())
