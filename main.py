@@ -28,3 +28,8 @@ print(data.groupby('income_type')['total_income'].median().round())
 
 #8 - Children unique values
 print(data['children'].unique())
+
+#9 - Fixing children anomalies
+children_anomalies_mask = (data['children'] == -1) | (data['children'] == 20)
+data = data.loc[~children_anomalies_mask]
+print(data['children'].unique())
