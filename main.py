@@ -25,3 +25,6 @@ data['days_employed'] = data['days_employed'].abs()
 #7 - Median income by income type
 print('Total income medians by type of activity')
 print(data.groupby('income_type')['total_income'].median().round())
+
+#8 - Children unique values
+print(data['children'].unique())
