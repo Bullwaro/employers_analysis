@@ -32,4 +32,10 @@ print(data['children'].unique())
 #9 - Fixing children anomalies
 children_anomalies_mask = (data['children'] == -1) | (data['children'] == 20)
 data = data.loc[~children_anomalies_mask]
+
+#10 - Check children unique values
 print(data['children'].unique())
+
+#11 - Fill missing values in days_employed with the median by income type
+days_employed_medians = data.groupby('income_type')['days_employed'].median()
+data['days_employed'] = data['days_employed'].fillna(data['income_type'].map(days_employed_medians))
