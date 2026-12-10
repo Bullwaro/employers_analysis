@@ -42,10 +42,13 @@ data['days_employed'] = data['days_employed'].fillna(data['income_type'].map(day
 
 #12 - Check missing values
 print('\nMissing values:')
-print(data.isna().sum().sum())
+print(data.isna().sum().sum(), end='\n')
 
 #13 - Change type of total_income
 data['total_income'] = data['total_income'].astype('int64')
 
 #14 - Handle implicit duplicates in the education column
 data['education'] = data['education'].str.lower()
+#15 - Count duplicate records
+print('Duplicates count:')
+print(data.duplicated().sum(), end='\n')
