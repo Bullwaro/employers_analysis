@@ -53,7 +53,7 @@ data['education'] = data['education'].str.lower()
 #15 - Count and drop duplicate records
 print('Duplicates count:')
 duplicated_counter = data.duplicated().sum()
-print(duplicated_counter, end='\n')
+print(duplicated_counter, end='\n\n')
 if duplicated_counter != 0:
     data = data.drop_duplicates()
 
@@ -63,3 +63,22 @@ data.loc[data['total_income'].between(30001, 50000), 'total_income_category'] = 
 data.loc[data['total_income'].between(50001, 200000), 'total_income_category'] = 'C'
 data.loc[data['total_income'].between(200001, 1000000), 'total_income_category'] = 'B'
 data.loc[data['total_income'] > 1000000, 'total_income_category'] = 'A'
+
+#17 - Show unique credit purposes
+print('Credit purposes:')
+print(data['purpose'].unique(), end='\n\n')
+
+#18 - Purpose categorize function
+def categorize_purpose(purpose):
+    if 'авто' in purpose:
+        return 'операции с автомобилем'
+    if 'недвиж' in purpose or 'жиль' in purpose:
+        return 'операции с недвижимостью'
+    if 'образ' in purpose:
+        return 'получение образования'
+    if 'свад' in purpose:
+        return 'проведение свадьбы'
+
+data['purpose_category'] = data['purpose'].apply(categorize_purpose)
+print('Number of missing values in categories:')
+print(data['purpose_category'].isna().sum())
