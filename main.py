@@ -49,6 +49,17 @@ data['total_income'] = data['total_income'].astype('int64')
 
 #14 - Handle implicit duplicates in the education column
 data['education'] = data['education'].str.lower()
-#15 - Count duplicate records
+
+#15 - Count and drop duplicate records
 print('Duplicates count:')
-print(data.duplicated().sum(), end='\n')
+duplicated_counter = data.duplicated().sum()
+print(duplicated_counter, end='\n')
+if duplicated_counter != 0:
+    data = data.drop_duplicates()
+
+#16 - Categorize total income
+data.loc[data['total_income'] <= 30000, 'total_income_category'] = 'E'
+data.loc[data['total_income'].between(30001, 50000), 'total_income_category'] = 'D'
+data.loc[data['total_income'].between(50001, 200000), 'total_income_category'] = 'C'
+data.loc[data['total_income'].between(200001, 1000000), 'total_income_category'] = 'B'
+data.loc[data['total_income'] > 1000000, 'total_income_category'] = 'A'
