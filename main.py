@@ -46,3 +46,6 @@ print(data.isna().sum().sum())
 
 #13 - Change type of total_income
 data['total_income'] = data['total_income'].astype('int64')
+
+#14 - Handle implicit duplicates in the education column
+data['education'] = data['education'].str.lower()
