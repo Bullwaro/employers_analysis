@@ -23,7 +23,7 @@ data['total_income'] = data['total_income'].fillna(value=income_median)
 data['days_employed'] = data['days_employed'].abs()
 
 #7 - Median income by income type
-print('Total income medians by type of activity')
+print('Total income medians by type of activity:')
 print(data.groupby('income_type')['total_income'].median().round())
 
 #8 - Children unique values
@@ -39,3 +39,10 @@ print(data['children'].unique())
 #11 - Fill missing values in days_employed with the median by income type
 days_employed_medians = data.groupby('income_type')['days_employed'].median()
 data['days_employed'] = data['days_employed'].fillna(data['income_type'].map(days_employed_medians))
+
+#12 - Check missing values
+print('\nMissing values:')
+print(data.isna().sum().sum())
+
+#13 - Change type of total_income
+data['total_income'] = data['total_income'].astype('int64')
